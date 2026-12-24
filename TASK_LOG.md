@@ -3,8 +3,8 @@
 | Chunk | Title | Status | Approval | Local Commit | Notes |
 |---|---|---|---|---|---|
 | 0 | Repository Audit & Complete Engineering Plan | Completed | Approved | — | Repo kept clean during Chunk 0; 7 planning docs copied into repo in Chunk 1 |
-| 1 | Project Foundation & Repository Structure | Completed (awaiting review) | Approved | pending | Planning docs, `.gitignore`, `.env.example`, `DESIGN.md`, Maven multi-module + wrapper, `parser-service`, `frontend` + Stitch tokens, `/api/v1/health` & `/actuator/health` |
-| 2 | Java Graph Core (`analysis-core`) | Not started | Pending | — | Pure Java adjacency lists, BFS, DFS, 3-color cycle detection, Kahn topo sort, iterative Tarjan SCC, impact analyzer + JUnit 5 suite |
+| 1 | Project Foundation & Repository Structure | Completed | Approved | `10cb55f` (pushed) | Planning docs, `.gitignore`, `.env.example`, `DESIGN.md`, Maven multi-module + wrapper, `parser-service`, `frontend` + Stitch tokens, `/api/v1/health` & `/actuator/health` |
+| 2 | Java Graph Core (`analysis-core`) | Completed | Approved | pending | Pure Java dual adjacency lists, iterative BFS, DFS, 3-color cycle detection, iterative Tarjan SCC, Kahn topo sort, reverse-graph BFS impact analyzer + JUnit 5 suite (18 tests incl. 5k-node stress) |
 | 3 | JS/TS Parser Component (`parser-service`) | Not started | Pending | — | `@babel/parser` batch CLI + `node:test` suite |
 | 4 | Java Dependency Resolver & Graph Integration | Not started | Pending | — | `ParserClient`, `DependencyResolver`, `GraphBuilder`, `commerce-platform-mini` integration test |
 | 5 | Database & Persistence Layer | Not started | Pending | — | PostgreSQL 18 + Flyway `V1`, JPA entities, repos, DTOs |

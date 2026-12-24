@@ -9,3 +9,15 @@
 - Copied approved planning documentation into the repository and added `.gitignore`, `.env.example`, and `DESIGN.md`.
 - Scaffolded Maven multi-module backend (`backend/pom.xml`, `backend/analysis-core`, `backend/api` with Spring Boot 3.4.3 and Actuator `/actuator/health`).
 - Scaffolded `parser-service/` (Node.js + TypeScript) and `frontend/` (React + TypeScript + Vite + Tailwind CSS configured with Stitch design tokens).
+- Committed locally as `10cb55f` and pushed to `origin/main` upon explicit user approval.
+
+## Chunk 2 — Java Graph Core (`backend/analysis-core`)
+- Implemented immutable `DependencyGraph` backed by dual `LinkedHashSet` adjacency lists (`forwardAdj`, `reverseAdj`) plus parallel-edge metadata (`edgeMetadata`).
+- Implemented iterative (stack-safe) graph algorithms with zero Spring or third-party graph-library dependencies:
+  - `BfsTraversal` & `BfsResult` (forward/reverse, depth-bounded, shortest paths)
+  - `DfsTraversal` & `DfsResult` (pre/post-order, disconnected components)
+  - `CycleDetector` (3-color DFS detecting self-loops, 2-cycles, long cycles, deduplicated signatures)
+  - `TarjanSccFinder` (single-pass iterative Tarjan's SCC, self-loops treated as cyclic, cycle edge marking, representative cycle paths)
+  - `TopologicalSorter` (iterative Kahn's algorithm in `DEPENDENCY_FIRST` order, explicit unavailable state with blocked nodes when cyclic)
+  - `ImpactAnalyzer` (reverse-graph BFS separating direct vs transitive dependents, shortest import-direction paths, graph-derived metrics)
+- Added JUnit 5 tests covering empty, single-node, single-edge, parallel-edge, diamond DAG, unequal-path, self-loop, multi-SCC bridge, cyclic impact, and 5,000-node synthetic stress scenarios.
