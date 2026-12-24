@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impact Analysis — CodeAtlas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C8795B',
+        'sage': '#879682',
+        'warm-grey': '#77766F',
+        'light-background': '#F7F6F2',
+        'light-on-background': '#242522',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#242522',
+        'light-on-surface-variant': '#5F5F58',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#E8E5DD',
+        'light-primary': '#904C31',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDE7',
+        'light-on-primary-container': '#380D00',
+        'light-secondary': '#546250',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F5DE',
+        'light-on-secondary-container': '#121F11',
+        'light-outline': '#E8E5DD',
+        'light-outline-variant': '#D5D1C7',
+        'light-success': '#2E6B47',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E3F2E8',
+        'light-on-success-container': '#0F3820',
+        'light-warning': '#8C5A14',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDF1DC',
+        'light-on-warning-container': '#3D2404',
+        'light-error': '#A8322D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCEAE9',
+        'light-on-error-container': '#410A08',
+        'dark-background': '#171714',
+        'dark-on-background': '#EDEBE4',
+        'dark-surface': '#1F1F1B',
+        'dark-on-surface': '#EDEBE4',
+        'dark-on-surface-variant': '#A8A69E',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#262621',
+        'dark-surface-container-high': '#2E2E28',
+        'dark-primary': '#E09172',
+        'dark-on-primary': '#380D00',
+        'dark-primary-container': '#561F08',
+        'dark-on-primary-container': '#FFDBCF',
+        'dark-secondary': '#A0B09B',
+        'dark-on-secondary': '#121F11',
+        'dark-secondary-container': '#273424',
+        'dark-on-secondary-container': '#D7E7D0',
+        'dark-outline': '#34342E',
+        'dark-outline-variant': '#474740',
+        'dark-success': '#74B88E',
+        'dark-on-success': '#0A2917',
+        'dark-success-container': '#1A3D29',
+        'dark-on-success-container': '#D4EFE0',
+        'dark-warning': '#E0A853',
+        'dark-on-warning': '#2E1C02',
+        'dark-warning-container': '#422C0A',
+        'dark-on-warning-container': '#FBE6C4',
+        'dark-error': '#E8827D',
+        'dark-on-error': '#3B0806',
+        'dark-error-container': '#4D1715',
+        'dark-on-error-container': '#FAD9D7',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar-width': '240px',
+        'header-height': '52px',
+        'panel-width': '360px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '120ms',
+        'panel-enter': '200ms',
+        'panel-exit': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-sidebar-width shrink-0 border-r border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-[52px] px-lg border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+        <a href="../01-welcome/Welcome.html" class="flex items-center gap-sm">
+          <div class="w-6 h-6 rounded-xs bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">account_tree</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">CodeAtlas</span>
+        </a>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">OSS</span>
+      </div>
+      <nav class="flex-1 px-md py-lg flex flex-col gap-xl" aria-label="Primary navigation">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-sm mb-xs">Workspace</span>
+          <a href="../02-dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="../04-project-overview/ProjectOverview.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Projects</span>
+          </a>
+          <a href="../10-analysis-history/AnalysisHistory.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recent analyses</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-sm mb-xs">Analysis</span>
+          <a href="../06-dependency-graph/DependencyGraphExplorer.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dependency Explorer</span>
+          </a>
+          <a href="../07-file-explorer/FileExplorer.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">File Explorer</span>
+          </a>
+          <a href="../08-impact-analysis/ImpactAnalysis.html" aria-current="page" class="flex items-center gap-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-medium">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">crisis_alert</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Impact Analysis</span>
+          </a>
+          <a href="../09-circular-dependencies/CircularDependencies.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cycle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Circular Dependencies</span>
+            </span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-xs rounded-xs bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container">2</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs mt-auto">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-sm mb-xs">Preferences</span>
+          <a href="../11-settings/Settings.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[52px] px-xl border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between gap-lg">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <a href="../04-project-overview/ProjectOverview.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm hover:text-light-on-surface">commerce-platform</a>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Impact Analysis</span>
+        </nav>
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-xl py-2xl flex flex-col gap-2xl">
+        <!-- Target File Selector Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">Change Impact Simulation</span>
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface">If you modify <span class="font-mono text-headline-md px-sm py-xs rounded-xs bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">src/utils/validator.ts</span></h1>
+          </div>
+          <div class="flex items-center gap-sm">
+            <select onchange="toggleEmptyImpact(this.value)" class="px-md py-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm">
+              <option value="validator">src/utils/validator.ts</option>
+              <option value="leaf">src/app.ts (0 dependents)</option>
+            </select>
+            <a href="../06-dependency-graph/DependencyGraphExplorer.html" class="px-md py-sm rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-label-md font-label hover:bg-light-surface-container">View in Graph</a>
+          </div>
+        </div>
+
+        <!-- Populated Impact Results -->
+        <div id="impact-populated" class="flex flex-col gap-2xl">
+          <!-- Explainable Impact Metrics (No arbitrary AI risk score) -->
+          <section class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-light-outline dark:divide-dark-outline">
+            <div class="p-lg flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Direct dependents</span>
+              <span class="font-display text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">4</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 hop away</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Transitive dependents</span>
+              <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">7</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2–4 hops away</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total affected files</span>
+              <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">11</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-on-surface-variant">7.7% of 142 files</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Affected modules</span>
+              <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">5</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-on-surface-variant">services, routes, app</span>
+            </div>
+            <div class="p-lg flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max traversal depth</span>
+              <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">4</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">hops to src/app.ts</span>
+            </div>
+          </section>
+
+          <!-- Direct vs Transitive Hierarchy + Path Explanations -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+            <!-- Directly Affected (1 hop) -->
+            <section class="lg:col-span-5 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-light-outline dark:border-dark-outline pb-md">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Directly affected (4)</h2>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-xs rounded-xs bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">1 hop</span>
+              </div>
+              <ul class="flex flex-col gap-sm">
+                <li class="p-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm font-medium">src/services/userService.ts</span>
+                  <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Imports <span class="font-mono">validateEmail, assertId</span></span>
+                </li>
+                <li class="p-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm font-medium">src/services/orderService.ts</span>
+                  <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Imports <span class="font-mono">validateCurrency</span></span>
+                </li>
+                <li class="p-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm font-medium">src/controllers/userController.ts</span>
+                  <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Imports <span class="font-mono">validatePayload</span></span>
+                </li>
+                <li class="p-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm font-medium">src/middleware/authMiddleware.ts</span>
+                  <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Imports <span class="font-mono">assertTokenShape</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Transitive Affected + Dependency Paths (7 cols) -->
+            <section class="lg:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-light-outline dark:border-dark-outline pb-md">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Indirectly affected &amp; dependency paths (7)</h2>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">2–4 hops</span>
+              </div>
+              <div class="flex flex-col gap-md">
+                <div class="p-md rounded-sm border border-light-outline dark:border-dark-outline flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm font-medium">src/app.ts</span>
+                    <span class="font-mono text-mono-xs text-light-on-surface-variant">4 hops</span>
+                  </div>
+                  <p class="font-mono text-mono-xs text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+                    src/app.ts → src/routes/userRoutes.ts → src/controllers/userController.ts → src/services/userService.ts → <span class="text-light-primary dark:text-dark-primary">src/utils/validator.ts</span>
+                  </p>
+                </div>
+
+                <div class="p-md rounded-sm border border-light-outline dark:border-dark-outline flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm font-medium">src/routes/userRoutes.ts</span>
+                    <span class="font-mono text-mono-xs text-light-on-surface-variant">2 hops</span>
+                  </div>
+                  <p class="font-mono text-mono-xs text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+                    src/routes/userRoutes.ts → src/controllers/userController.ts → <span class="text-light-primary dark:text-dark-primary">src/utils/validator.ts</span>
+                  </p>
+                </div>
+
+                <div class="p-md rounded-sm border border-light-outline dark:border-dark-outline flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm font-medium">src/routes/orderRoutes.ts</span>
+                    <span class="font-mono text-mono-xs text-light-on-surface-variant">3 hops</span>
+                  </div>
+                  <p class="font-mono text-mono-xs text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+                    src/routes/orderRoutes.ts → src/controllers/orderController.ts → src/services/orderService.ts → <span class="text-light-primary dark:text-dark-primary">src/utils/validator.ts</span>
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Empty State (0 Dependents) -->
+        <div id="impact-empty" class="hidden bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-3xl text-center flex flex-col items-center gap-md">
+          <span class="material-symbols-outlined text-[28px] text-light-secondary dark:text-dark-secondary">check_circle</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">No affected dependents</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+            <span class="font-mono">src/app.ts</span> is a root entry file with 0 incoming imports. Modifying it will not break any downstream modules.
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleEmptyImpact(val) {
+      const isLeaf = val === 'leaf';
+      document.getElementById('impact-populated').classList.toggle('hidden', isLeaf);
+      document.getElementById('impact-empty').classList.toggle('hidden', !isLeaf);
+    }
+  </script>
+
+
+</body></html>

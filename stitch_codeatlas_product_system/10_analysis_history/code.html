@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis History — CodeAtlas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C8795B',
+        'sage': '#879682',
+        'warm-grey': '#77766F',
+        'light-background': '#F7F6F2',
+        'light-on-background': '#242522',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#242522',
+        'light-on-surface-variant': '#5F5F58',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#E8E5DD',
+        'light-primary': '#904C31',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDE7',
+        'light-on-primary-container': '#380D00',
+        'light-secondary': '#546250',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F5DE',
+        'light-on-secondary-container': '#121F11',
+        'light-outline': '#E8E5DD',
+        'light-outline-variant': '#D5D1C7',
+        'light-success': '#2E6B47',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E3F2E8',
+        'light-on-success-container': '#0F3820',
+        'light-warning': '#8C5A14',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDF1DC',
+        'light-on-warning-container': '#3D2404',
+        'light-error': '#A8322D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCEAE9',
+        'light-on-error-container': '#410A08',
+        'dark-background': '#171714',
+        'dark-on-background': '#EDEBE4',
+        'dark-surface': '#1F1F1B',
+        'dark-on-surface': '#EDEBE4',
+        'dark-on-surface-variant': '#A8A69E',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#262621',
+        'dark-surface-container-high': '#2E2E28',
+        'dark-primary': '#E09172',
+        'dark-on-primary': '#380D00',
+        'dark-primary-container': '#561F08',
+        'dark-on-primary-container': '#FFDBCF',
+        'dark-secondary': '#A0B09B',
+        'dark-on-secondary': '#121F11',
+        'dark-secondary-container': '#273424',
+        'dark-on-secondary-container': '#D7E7D0',
+        'dark-outline': '#34342E',
+        'dark-outline-variant': '#474740',
+        'dark-success': '#74B88E',
+        'dark-on-success': '#0A2917',
+        'dark-success-container': '#1A3D29',
+        'dark-on-success-container': '#D4EFE0',
+        'dark-warning': '#E0A853',
+        'dark-on-warning': '#2E1C02',
+        'dark-warning-container': '#422C0A',
+        'dark-on-warning-container': '#FBE6C4',
+        'dark-error': '#E8827D',
+        'dark-on-error': '#3B0806',
+        'dark-error-container': '#4D1715',
+        'dark-on-error-container': '#FAD9D7',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar-width': '240px',
+        'header-height': '52px',
+        'panel-width': '360px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '120ms',
+        'panel-enter': '200ms',
+        'panel-exit': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-sidebar-width shrink-0 border-r border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-[52px] px-lg border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+        <a href="../01-welcome/Welcome.html" class="flex items-center gap-sm">
+          <div class="w-6 h-6 rounded-xs bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">account_tree</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">CodeAtlas</span>
+        </a>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">OSS</span>
+      </div>
+      <nav class="flex-1 px-md py-lg flex flex-col gap-xl" aria-label="Primary navigation">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-sm mb-xs">Workspace</span>
+          <a href="../02-dashboard/Dashboard.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="../04-project-overview/ProjectOverview.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Projects</span>
+          </a>
+          <a href="../10-analysis-history/AnalysisHistory.html" aria-current="page" class="flex items-center gap-sm px-sm py-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-medium">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recent analyses</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-sm mb-xs">Analysis</span>
+          <a href="../06-dependency-graph/DependencyGraphExplorer.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dependency Explorer</span>
+          </a>
+          <a href="../07-file-explorer/FileExplorer.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">File Explorer</span>
+          </a>
+          <a href="../08-impact-analysis/ImpactAnalysis.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">crisis_alert</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Impact Analysis</span>
+          </a>
+          <a href="../09-circular-dependencies/CircularDependencies.html" class="flex items-center justify-between px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cycle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Circular Dependencies</span>
+            </span>
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-xs rounded-xs bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container">2</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs mt-auto">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant px-sm mb-xs">Preferences</span>
+          <a href="../11-settings/Settings.html" class="flex items-center gap-sm px-sm py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[52px] px-xl border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between gap-lg">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <a href="../04-project-overview/ProjectOverview.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm hover:text-light-on-surface">commerce-platform</a>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Analysis History</span>
+        </nav>
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-5xl w-full mx-auto px-xl py-2xl flex flex-col gap-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface">Analysis history</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Immutable snapshot runs for <span class="font-mono">commerce-platform</span>.
+            </p>
+          </div>
+          <a href="../05-analysis-progress/AnalysisProgress.html" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Run new analysis</span>
+          </a>
+        </div>
+
+        <!-- History Table -->
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-light-on-surface-variant">Snapshot</span></th>
+                <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-light-on-surface-variant">Date</span></th>
+                <th scope="col" class="px-lg py-md"><span class="font-label text-label-md text-light-on-surface-variant">Status</span></th>
+                <th scope="col" class="px-lg py-md text-right"><span class="font-label text-label-md text-light-on-surface-variant">Files</span></th>
+                <th scope="col" class="px-lg py-md text-right"><span class="font-label text-label-md text-light-on-surface-variant">Edges</span></th>
+                <th scope="col" class="px-lg py-md text-right"><span class="font-label text-label-md text-light-on-surface-variant">Cycles</span></th>
+                <th scope="col" class="px-lg py-md text-right"><span class="font-label text-label-md text-light-on-surface-variant">Duration</span></th>
+                <th scope="col" class="px-lg py-md text-right"><span class="font-label text-label-md text-light-on-surface-variant">Action</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline dark:divide-dark-outline">
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-lg py-md font-mono text-mono-sm font-medium">#run-408</td>
+                <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">Dec 24, 2026 · 10:14</td>
+                <td class="px-lg py-md"><span class="text-label-sm font-label px-sm py-xs rounded-xs bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">Completed</span></td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">142</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">318</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error">2</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">3.4s</td>
+                <td class="px-lg py-md text-right"><a href="../04-project-overview/ProjectOverview.html" class="text-label-md font-label text-light-primary dark:text-dark-primary hover:underline">View results</a></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-lg py-md font-mono text-mono-sm font-medium">#run-405</td>
+                <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">Dec 22, 2026 · 16:40</td>
+                <td class="px-lg py-md"><span class="text-label-sm font-label px-sm py-xs rounded-xs bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container">Partial</span></td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">139</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">304</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">2</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">3.1s</td>
+                <td class="px-lg py-md text-right"><a href="../04-project-overview/ProjectOverview.html" class="text-label-md font-label text-light-primary dark:text-dark-primary hover:underline">View results</a></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-lg py-md font-mono text-mono-sm font-medium">#run-401</td>
+                <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">Dec 19, 2026 · 09:12</td>
+                <td class="px-lg py-md"><span class="text-label-sm font-label px-sm py-xs rounded-xs bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container">Failed</span></td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">—</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">—</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">—</td>
+                <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">0.6s</td>
+                <td class="px-lg py-md text-right"><a href="../05-analysis-progress/AnalysisProgress.html" class="text-label-md font-label text-light-on-surface-variant hover:underline">Inspect error</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Future Snapshot Comparison Placeholder (Honest, non-functional) -->
+        <section class="p-lg rounded-md border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">compare_arrows</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Snapshot diffing</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Comparing added/removed edges between two historical snapshots is planned for a future release.</span>
+            </div>
+          </div>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-sm py-xs rounded-xs bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">Planned</span>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

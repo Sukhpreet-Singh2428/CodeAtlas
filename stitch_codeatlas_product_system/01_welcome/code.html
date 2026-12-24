@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — CodeAtlas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C8795B',
+        'sage': '#879682',
+        'warm-grey': '#77766F',
+        'light-background': '#F7F6F2',
+        'light-on-background': '#242522',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#242522',
+        'light-on-surface-variant': '#5F5F58',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#E8E5DD',
+        'light-primary': '#904C31',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDE7',
+        'light-on-primary-container': '#380D00',
+        'light-secondary': '#546250',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F5DE',
+        'light-on-secondary-container': '#121F11',
+        'light-outline': '#E8E5DD',
+        'light-outline-variant': '#D5D1C7',
+        'light-success': '#2E6B47',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E3F2E8',
+        'light-on-success-container': '#0F3820',
+        'light-warning': '#8C5A14',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FDF1DC',
+        'light-on-warning-container': '#3D2404',
+        'light-error': '#A8322D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCEAE9',
+        'light-on-error-container': '#410A08',
+        'dark-background': '#171714',
+        'dark-on-background': '#EDEBE4',
+        'dark-surface': '#1F1F1B',
+        'dark-on-surface': '#EDEBE4',
+        'dark-on-surface-variant': '#A8A69E',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#262621',
+        'dark-surface-container-high': '#2E2E28',
+        'dark-primary': '#E09172',
+        'dark-on-primary': '#380D00',
+        'dark-primary-container': '#561F08',
+        'dark-on-primary-container': '#FFDBCF',
+        'dark-secondary': '#A0B09B',
+        'dark-on-secondary': '#121F11',
+        'dark-secondary-container': '#273424',
+        'dark-on-secondary-container': '#D7E7D0',
+        'dark-outline': '#34342E',
+        'dark-outline-variant': '#474740',
+        'dark-success': '#74B88E',
+        'dark-on-success': '#0A2917',
+        'dark-success-container': '#1A3D29',
+        'dark-on-success-container': '#D4EFE0',
+        'dark-warning': '#E0A853',
+        'dark-on-warning': '#2E1C02',
+        'dark-warning-container': '#422C0A',
+        'dark-on-warning-container': '#FBE6C4',
+        'dark-error': '#E8827D',
+        'dark-on-error': '#3B0806',
+        'dark-error-container': '#4D1715',
+        'dark-on-error-container': '#FAD9D7',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar-width': '240px',
+        'header-height': '52px',
+        'panel-width': '360px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '120ms',
+        'panel-enter': '200ms',
+        'panel-exit': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-6xl mx-auto px-xl h-[52px] flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <div class="w-7 h-7 rounded-sm bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">CodeAtlas</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs px-sm py-xs rounded-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant">v1.4</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-interactive">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+          <a href="../02-dashboard/Dashboard.html" class="inline-flex items-center gap-xs px-md py-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-interactive">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Open workspace</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-xl py-3xl flex flex-col justify-center gap-3xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+        <!-- Left Column: Identity & Primary Action -->
+        <div class="lg:col-span-6 flex flex-col gap-xl">
+          <div class="flex flex-col gap-md">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary uppercase tracking-wider">Codebase Intelligence &amp; Impact Analyzer</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Understand every dependency before you change a line.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              CodeAtlas parses JavaScript and TypeScript projects statically to map import relationships, surface circular dependencies, and trace the exact blast radius of modifying any source file.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <a href="../03-create-project/CreateProject.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-opacity duration-interactive">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create your first project</span>
+            </a>
+            <a href="../06-dependency-graph/DependencyGraphExplorer.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-sm bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-interactive">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore sample project</span>
+            </a>
+          </div>
+
+          <div class="pt-md border-t border-light-outline dark:border-dark-outline flex flex-wrap items-center gap-xl text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Static AST analysis only</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">code</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">.ts, .tsx, .js, .jsx</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">folder_zip</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">ZIP archive import</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Representation of Source Files -> Dependency Graph -->
+        <div class="lg:col-span-6">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-xl flex flex-col gap-lg">
+            <div class="flex items-center justify-between border-b border-light-outline dark:border-dark-outline pb-md">
+              <div class="flex items-center gap-sm">
+                <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">commerce-platform · AST Graph</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">A → B means A imports B</span>
+            </div>
+
+            <!-- Clean Architectural SVG Diagram -->
+            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline rounded-md p-lg">
+              <svg viewBox="0 0 520 260" class="w-full h-auto" role="img" aria-label="Directed dependency graph from src/app.ts to src/utils/validator.ts">
+                <defs>
+                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant"></path>
+                  </marker>
+                  <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="fill-light-primary dark:fill-dark-primary"></path>
+                  </marker>
+                </defs>
+
+                <!-- Directed Edges -->
+                <path d="M 150 48 L 205 48" stroke-width="1.5" class="stroke-light-on-surface-variant dark:stroke-dark-on-surface-variant" fill="none" marker-end="url(#arrow-muted)"></path>
+                <path d="M 280 70 L 280 106" stroke-width="1.5" class="stroke-light-on-surface-variant dark:stroke-dark-on-surface-variant" fill="none" marker-end="url(#arrow-muted)"></path>
+                <path d="M 280 148 L 280 184" stroke-width="1.75" class="stroke-light-primary dark:stroke-dark-primary" fill="none" marker-end="url(#arrow-accent)"></path>
+                <path d="M 355 208 L 392 208" stroke-width="1.75" class="stroke-light-primary dark:stroke-dark-primary" fill="none" marker-end="url(#arrow-accent)"></path>
+                <!-- Cycle edge -->
+                <path d="M 150 208 L 200 208" stroke-width="1.5" stroke-dasharray="4 3" class="stroke-light-error dark:stroke-dark-error" fill="none" marker-end="url(#arrow-muted)"></path>
+
+                <!-- Node: src/app.ts -->
+                <g transform="translate(16, 26)">
+                  <rect width="132" height="44" rx="6" class="fill-light-surface dark:fill-dark-surface stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.2"></rect>
+                  <text x="12" y="21" class="fill-light-on-surface dark:fill-dark-on-surface font-mono text-[11px] font-medium">src/app.ts</text>
+                  <text x="12" y="35" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-body text-[10px]">Entry · 1 import</text>
+                </g>
+
+                <!-- Node: userRoutes.ts -->
+                <g transform="translate(210, 26)">
+                  <rect width="144" height="44" rx="6" class="fill-light-surface dark:fill-dark-surface stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.2"></rect>
+                  <text x="12" y="21" class="fill-light-on-surface dark:fill-dark-on-surface font-mono text-[11px] font-medium">userRoutes.ts</text>
+                  <text x="12" y="35" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-body text-[10px]">Route · 1 dependent</text>
+                </g>
+
+                <!-- Node: userController.ts -->
+                <g transform="translate(210, 108)">
+                  <rect width="144" height="44" rx="6" class="fill-light-surface dark:fill-dark-surface stroke-light-secondary dark:stroke-dark-secondary" stroke-width="1.5"></rect>
+                  <text x="12" y="21" class="fill-light-on-surface dark:fill-dark-on-surface font-mono text-[11px] font-medium">userController.ts</text>
+                  <text x="12" y="35" class="fill-light-secondary dark:fill-dark-secondary font-body text-[10px]">Direct dependent</text>
+                </g>
+
+                <!-- Node: userService.ts -->
+                <g transform="translate(210, 186)">
+                  <rect width="144" height="44" rx="6" class="fill-light-primary-container dark:fill-dark-primary-container stroke-light-primary dark:stroke-dark-primary" stroke-width="1.75"></rect>
+                  <text x="12" y="21" class="fill-light-on-primary-container dark:fill-dark-on-primary-container font-mono text-[11px] font-medium">userService.ts</text>
+                  <text x="12" y="35" class="fill-light-primary dark:fill-dark-primary font-body text-[10px]">Selected · 11 affected</text>
+                </g>
+
+                <!-- Node: validator.ts -->
+                <g transform="translate(396, 186)">
+                  <rect width="112" height="44" rx="6" class="fill-light-surface dark:fill-dark-surface stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.2"></rect>
+                  <text x="12" y="21" class="fill-light-on-surface dark:fill-dark-on-surface font-mono text-[11px] font-medium">validator.ts</text>
+                  <text x="12" y="35" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-body text-[10px]">Utility · 18 refs</text>
+                </g>
+
+                <!-- Node: orderService.ts (cycle) -->
+                <g transform="translate(16, 186)">
+                  <rect width="132" height="44" rx="6" class="fill-light-error-container dark:fill-dark-error-container stroke-light-error dark:stroke-dark-error" stroke-width="1.2"></rect>
+                  <text x="12" y="21" class="fill-light-on-error-container dark:fill-dark-on-error-container font-mono text-[11px] font-medium">orderService.ts</text>
+                  <text x="12" y="35" class="fill-light-error dark:fill-dark-error font-body text-[10px]">Cycle participant</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concise 4-Step Analysis Workflow -->
+      <section class="border-t border-light-outline dark:border-dark-outline pt-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary">01 · Upload</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Import source archive</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Drop a ZIP of your JS/TS repository. Lockfiles and node_modules are skipped automatically.</p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary">02 · Parse</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Resolve AST imports</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Extract static ES module and CommonJS import/export edges without executing any code.</p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary">03 · Inspect</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Explore graph &amp; cycles</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Navigate directed dependency graphs and isolate strongly connected circular components.</p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-primary dark:text-dark-primary">04 · Assess</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Trace change impact</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pick any file to inspect direct and transitive dependents with full dependency paths.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
