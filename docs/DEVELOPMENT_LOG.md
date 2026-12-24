@@ -21,3 +21,10 @@
   - `TopologicalSorter` (iterative Kahn's algorithm in `DEPENDENCY_FIRST` order, explicit unavailable state with blocked nodes when cyclic)
   - `ImpactAnalyzer` (reverse-graph BFS separating direct vs transitive dependents, shortest import-direction paths, graph-derived metrics)
 - Added JUnit 5 tests covering empty, single-node, single-edge, parallel-edge, diamond DAG, unequal-path, self-loop, multi-SCC bridge, cyclic impact, and 5,000-node synthetic stress scenarios.
+- Committed locally as `205a8a0` and pushed to `origin/main`.
+
+## Chunk 3 — JavaScript/TypeScript Parser Component (`parser-service`)
+- Added `@babel/parser` (zero `@babel/traverse` bloat; custom iterative AST walker).
+- Implemented `src/types.ts` (schema v1.0 contract), `src/astParser.ts` (plugin selection across all 8 JS/TS extensions), `src/extractor.ts` (ES imports, re-exports including `export * as ns`, static & computed dynamic imports, static & computed CommonJS `require()`, exports, line/column metadata, recoverable syntax errors), and `src/cli.ts` (`stdin`/`stdout` batch JSON CLI).
+- Fixed `package.json` `main` entrypoint to `dist/src/cli.js` and handled Babel's `ExportNamespaceSpecifier` AST representation for `export * as ns from`.
+- Verified with `node:test` (`7/7` passing, including end-to-end CLI subprocess invocation). Zero graph logic inside `parser-service`.
