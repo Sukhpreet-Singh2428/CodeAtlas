@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F7F6F2;
+  --color-on-bg: #242522;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #242522;
+  --color-on-surface-variant: #5F5F58;
+  --color-surface-low: #F7F6F2;
+  --color-surface-container: #F0EEE8;
+  --color-surface-high: #E8E5DD;
+  --color-primary: #904C31;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #FFEDE7;
+  --color-on-primary-container: #380D00;
+  --color-secondary: #546250;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E6F5DE;
+  --color-on-secondary-container: #121F11;
+  --color-outline: #E8E5DD;
+  --color-outline-variant: #D5D1C7;
+  --color-success: #2E6B47;
+  --color-success-container: #E3F2E8;
+  --color-on-success-container: #0F3820;
+  --color-warning: #8C5A14;
+  --color-warning-container: #FDF1DC;
+  --color-on-warning-container: #3D2404;
+  --color-error: #A8322D;
+  --color-error-container: #FCEAE9;
+  --color-on-error-container: #410A08;
+}
+
+.dark {
+  --color-bg: #171714;
+  --color-on-bg: #EDEBE4;
+  --color-surface: #1F1F1B;
+  --color-on-surface: #EDEBE4;
+  --color-on-surface-variant: #A8A69E;
+  --color-surface-low: #1C1C18;
+  --color-surface-container: #262621;
+  --color-surface-high: #2E2E28;
+  --color-primary: #E09172;
+  --color-on-primary: #380D00;
+  --color-primary-container: #561F08;
+  --color-on-primary-container: #FFDBCF;
+  --color-secondary: #A0B09B;
+  --color-on-secondary: #121F11;
+  --color-secondary-container: #273424;
+  --color-on-secondary-container: #D7E7D0;
+  --color-outline: #34342E;
+  --color-outline-variant: #474740;
+  --color-success: #74B88E;
+  --color-success-container: #1A3D29;
+  --color-on-success-container: #D4EFE0;
+  --color-warning: #E0A853;
+  --color-warning-container: #422C0A;
+  --color-on-warning-container: #FBE6C4;
+  --color-error: #E8827D;
+  --color-error-container: #4D1715;
+  --color-on-error-container: #FAD9D7;
+}
+
+@layer base {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

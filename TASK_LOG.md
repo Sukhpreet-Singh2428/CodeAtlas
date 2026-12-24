@@ -1,0 +1,22 @@
+# CodeAtlas — Task & Approval Log (TASK_LOG.md)
+
+| Chunk | Title | Status | Approval | Local Commit | Notes |
+|---|---|---|---|---|---|
+| 0 | Repository Audit & Complete Engineering Plan | Completed | Approved | — | Repo kept clean during Chunk 0; 7 planning docs copied into repo in Chunk 1 |
+| 1 | Project Foundation & Repository Structure | Completed (awaiting review) | Approved | pending | Planning docs, `.gitignore`, `.env.example`, `DESIGN.md`, Maven multi-module + wrapper, `parser-service`, `frontend` + Stitch tokens, `/api/v1/health` & `/actuator/health` |
+| 2 | Java Graph Core (`analysis-core`) | Not started | Pending | — | Pure Java adjacency lists, BFS, DFS, 3-color cycle detection, Kahn topo sort, iterative Tarjan SCC, impact analyzer + JUnit 5 suite |
+| 3 | JS/TS Parser Component (`parser-service`) | Not started | Pending | — | `@babel/parser` batch CLI + `node:test` suite |
+| 4 | Java Dependency Resolver & Graph Integration | Not started | Pending | — | `ParserClient`, `DependencyResolver`, `GraphBuilder`, `commerce-platform-mini` integration test |
+| 5 | Database & Persistence Layer | Not started | Pending | — | PostgreSQL 18 + Flyway `V1`, JPA entities, repos, DTOs |
+| 6 | Secure Project Upload & Analysis Pipeline | Not started | Pending | — | ZIP security, ignore filtering, 8-stage async execution, cleanup |
+| 7 | Backend Analysis APIs | Not started | Pending | — | `/api/v1` REST endpoints, validation, pagination, errors, OpenAPI, MockMvc tests |
+| 8 | Frontend Foundation & Workspace | Not started | Pending | — | Stitch tokens, shell, routes, Welcome/Dashboard/Create/Overview/Progress/Settings |
+| 9 | Dependency Graph Explorer & File Explorer | Not started | Pending | — | React Flow explorer + File Explorer on real API data |
+| 10 | Impact Analysis & Cycle Explorer | Not started | Pending | — | Impact UI, Tarjan SCC cards, topo order, Analysis History |
+| 11 | Integration, Hardening & Final Quality | Not started | Pending | — | Playwright E2E, security/a11y/responsive checks, benchmark |
+| 12 | Documentation, Local Deployment & Final Review | Not started | Pending | — | Final README, `docker-compose.yml`, clean-setup verification, interview guide |
+
+## Open Questions Before Chunk 1 / Chunk 5
+1. Confirm copying the 7 planning docs from session artifacts into `d:\CodeAtlas` (`PROJECT_PLAN.md`, `DECISIONS.md`, `TASK_LOG.md`, `docs/*.md`) at the start of Chunk 1.
+2. Confirm PostgreSQL 18 local service availability & dev database credentials before Chunk 5 (not blocking Chunks 1–4).
+3. Note `JAVA_HOME` is unset and `C:\tools\apache-maven-3.9.6` returned Access Denied in the sandbox; confirm whether we should generate Maven Wrapper (`mvnw`/`mvnw.cmd`) using a network-enabled Maven download or IntelliJ's bundled Maven in Chunk 1.
