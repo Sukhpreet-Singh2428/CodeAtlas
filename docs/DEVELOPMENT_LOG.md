@@ -28,3 +28,11 @@
 - Implemented `src/types.ts` (schema v1.0 contract), `src/astParser.ts` (plugin selection across all 8 JS/TS extensions), `src/extractor.ts` (ES imports, re-exports including `export * as ns`, static & computed dynamic imports, static & computed CommonJS `require()`, exports, line/column metadata, recoverable syntax errors), and `src/cli.ts` (`stdin`/`stdout` batch JSON CLI).
 - Fixed `package.json` `main` entrypoint to `dist/src/cli.js` and handled Babel's `ExportNamespaceSpecifier` AST representation for `export * as ns from`.
 - Verified with `node:test` (`7/7` passing, including end-to-end CLI subprocess invocation). Zero graph logic inside `parser-service`.
+- Committed locally as `b6154e7` and pushed to `origin/main`.
+
+## Chunk 4 — Java Dependency Resolver and Graph Integration
+- Added `sample-projects/commerce-platform-mini/` (13 `.ts` files + `tsconfig.json` exercising 2 circular SCCs, `@utils/*` path alias, `index.ts` barrel re-export, parallel type-only import, `express` external import, unresolved relative import, static `require()`, and computed dynamic `import()`).
+- Implemented pure Java `com.codeatlas.core.resolver`: `ParseStatus`, `ParsedImport`, `ParsedExport`, `ParsedIssue`, `ParsedFileResult`, `TsConfigPaths` (JSONC comment-stripping parser for `baseUrl`/`paths`), `ResolvedDependency`, `DependencyResolver` (relative, alias, extension fallback, TS `.js`→`.ts` ESM swaps, `index.*`, external, unresolved, dynamic), `GraphAssemblyResult`, and `GraphBuilder`.
+- Implemented `com.codeatlas.api.parser`: `ParserFileInput`, `ParserClient` port, `ParserException`, and `SubprocessParserClient` (concurrent stdout/stderr readers to prevent pipe deadlocks, timeout with forced destroy, schema validation).
+- Updated `.env.example` and `application.yml` `parser.script-path` default to `../parser-service/dist/src/cli.js`.
+- Verified end-to-end (`ParserToGraphIntegrationTest` executing real `parser-service` CLI → resolver → graph → Tarjan SCC → Kahn topo → ImpactAnalyzer in 228 ms; 25/25 backend tests passing).

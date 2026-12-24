@@ -5,8 +5,8 @@
 | 0 | Repository Audit & Complete Engineering Plan | Completed | Approved | — | Repo kept clean during Chunk 0; 7 planning docs copied into repo in Chunk 1 |
 | 1 | Project Foundation & Repository Structure | Completed | Approved | `10cb55f` (pushed) | Planning docs, `.gitignore`, `.env.example`, `DESIGN.md`, Maven multi-module + wrapper, `parser-service`, `frontend` + Stitch tokens, `/api/v1/health` & `/actuator/health` |
 | 2 | Java Graph Core (`analysis-core`) | Completed | Approved | `205a8a0` (pushed) | Pure Java dual adjacency lists, iterative BFS, DFS, 3-color cycle detection, iterative Tarjan SCC, Kahn topo sort, reverse-graph BFS impact analyzer + JUnit 5 suite (18 tests incl. 5k-node stress) |
-| 3 | JS/TS Parser Component (`parser-service`) | Completed | Approved | pending | `@babel/parser` batch `stdin`/`stdout` CLI (schema v1.0), 8 extensions, ES/CJS/dynamic/type-only/re-export extraction, exports, error recovery + `node:test` suite (7 tests) |
-| 4 | Java Dependency Resolver & Graph Integration | Not started | Pending | — | `ParserClient`, `DependencyResolver`, `GraphBuilder`, `commerce-platform-mini` integration test |
+| 3 | JS/TS Parser Component (`parser-service`) | Completed | Approved | `b6154e7` (pushed) | `@babel/parser` batch `stdin`/`stdout` CLI (schema v1.0), 8 extensions, ES/CJS/dynamic/type-only/re-export extraction, exports, error recovery + `node:test` suite (7 tests) |
+| 4 | Java Dependency Resolver & Graph Integration | Completed | Approved | pending | `TsConfigPaths`, `DependencyResolver`, `GraphBuilder` (pure Java), `ParserClient`/`SubprocessParserClient`, `commerce-platform-mini` fixture + full end-to-end integration test (25 backend tests passing) |
 | 5 | Database & Persistence Layer | Not started | Pending | — | PostgreSQL 18 + Flyway `V1`, JPA entities, repos, DTOs |
 | 6 | Secure Project Upload & Analysis Pipeline | Not started | Pending | — | ZIP security, ignore filtering, 8-stage async execution, cleanup |
 | 7 | Backend Analysis APIs | Not started | Pending | — | `/api/v1` REST endpoints, validation, pagination, errors, OpenAPI, MockMvc tests |
