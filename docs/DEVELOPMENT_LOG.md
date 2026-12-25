@@ -52,3 +52,13 @@
 - Implemented `com.codeatlas.api.ingestion`: `ArchiveSecurityException`, `ArchiveSecurityProperties`, `TempWorkspaceManager` (isolated UUID dirs, non-symlink recursive deletion, orphan sweep), `SafeZipExtractor` (magic bytes, size/entry/compression-ratio ZIP-bomb guards, canonical-path ZIP Slip rejection, absolute/drive/null-byte checks, POSIX symlink rejection), `DiscoveredSourceFile`, and `SourceFileDiscovery` (single-wrapper-dir unwrap, ignore dirs + globs, SHA-256, `tsconfig.json` detection, max-file & zero-file guards).
 - Implemented `com.codeatlas.api.pipeline`: `AsyncConfig` (bounded `ThreadPoolTaskExecutor` + scheduled orphan sweep), `AnalysisJobRequest`, `AnalysisPipelineService` (all 8 persisted stages, `afterCommit` async dispatch, metadata merge, error recovery, guaranteed `finally` cleanup), and `SampleProjectService` (packages `commerce-platform-mini/` through the real pipeline).
 - Verified with `mvn.cmd test`: 22/22 `analysis-core`, 12/12 active `api` tests passing (including 8-stage end-to-end run completing in 287 ms with verified temp cleanup), 1 live-DB test skipped awaiting `DB_PASSWORD`.
+- Committed locally as `3685061` and pushed to `origin/main`.
+
+## Chunk 7 — Backend Analysis APIs (`/api/v1`)
+- Added `springdoc-openapi-starter-webmvc-ui:2.8.5` (OpenAPI 3 / Swagger UI), `WebConfig` (CORS), and `OpenApiConfig`.
+- Added centralized exception handling (`GlobalExceptionHandler`, `ApiErrorResponse`, `ApiException` hierarchy) mapping validation, security, upload size, queue saturation (`429`), conflict (`409`), not-found (`404`), and unexpected errors consistently.
+- Added clean DTO records (`PageResponse`, `ProjectDtos`, `AnalysisDtos`, `FileDtos`, `GraphDtos`) — no JPA entities exposed over HTTP.
+- Implemented `WorkspaceService`, `ProjectService`, `AnalysisService`, and `AnalysisQueryService` (reconstructing pure-Java `DependencyGraph` from persisted snapshots for on-demand `ImpactAnalyzer`, `TopologicalSorter`, and `BfsTraversal` focus subgraphs).
+- Implemented 5 REST controllers (`WorkspaceController`, `ProjectController`, `AnalysisController`, `FileController`, `GraphController`) covering the full `/api/v1` contract.
+- Enabled `<parameters>true</parameters>` on `maven-compiler-plugin` in `backend/pom.xml` (required by Spring Boot 3.4 / Spring 6 when importing `spring-boot-dependencies` instead of inheriting `spring-boot-starter-parent`).
+- Verified with `mvn.cmd clean test`: 22/22 `analysis-core`, 19/19 active `api` tests passing (41/41 executed), 1 live-DB test skipped awaiting `DB_PASSWORD`.
