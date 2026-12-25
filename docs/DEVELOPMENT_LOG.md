@@ -45,3 +45,10 @@
 - Confirmed `postgresql-x64-18` service is running on `127.0.0.1:5432`; `PostgresPersistenceIntegrationTest` is gated on `DB_PASSWORD` because local DB credentials are not yet configured in environment or `.env`.
 - Converted `HealthControllerTest` to `@WebMvcTest` so HTTP slice tests run independently of live DB credentials.
 - Verified with `mvn.cmd test`: 22/22 `analysis-core` passed, 3/3 active `api` tests passed, 1 live-DB test skipped awaiting `DB_PASSWORD`.
+- Committed locally as `52b1c3d` and pushed to `origin/main`.
+
+## Chunk 6 — Secure Project Upload and Analysis Pipeline
+- Added Apache Commons Compress `1.27.1` to `backend/api/pom.xml` for reliable central-directory ZIP inspection and POSIX symlink detection.
+- Implemented `com.codeatlas.api.ingestion`: `ArchiveSecurityException`, `ArchiveSecurityProperties`, `TempWorkspaceManager` (isolated UUID dirs, non-symlink recursive deletion, orphan sweep), `SafeZipExtractor` (magic bytes, size/entry/compression-ratio ZIP-bomb guards, canonical-path ZIP Slip rejection, absolute/drive/null-byte checks, POSIX symlink rejection), `DiscoveredSourceFile`, and `SourceFileDiscovery` (single-wrapper-dir unwrap, ignore dirs + globs, SHA-256, `tsconfig.json` detection, max-file & zero-file guards).
+- Implemented `com.codeatlas.api.pipeline`: `AsyncConfig` (bounded `ThreadPoolTaskExecutor` + scheduled orphan sweep), `AnalysisJobRequest`, `AnalysisPipelineService` (all 8 persisted stages, `afterCommit` async dispatch, metadata merge, error recovery, guaranteed `finally` cleanup), and `SampleProjectService` (packages `commerce-platform-mini/` through the real pipeline).
+- Verified with `mvn.cmd test`: 22/22 `analysis-core`, 12/12 active `api` tests passing (including 8-stage end-to-end run completing in 287 ms with verified temp cleanup), 1 live-DB test skipped awaiting `DB_PASSWORD`.

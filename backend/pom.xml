@@ -26,6 +26,7 @@
         <!-- Pinned dependency versions -->
         <spring-boot.version>3.4.3</spring-boot.version>
         <junit-jupiter.version>5.11.4</junit-jupiter.version>
+        <commons-compress.version>1.27.1</commons-compress.version>
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
     </properties>

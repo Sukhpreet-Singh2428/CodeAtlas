@@ -44,3 +44,15 @@ codeatlas:
     node-binary: ${PARSER_NODE_BINARY:node}
     script-path: ${PARSER_SCRIPT_PATH:../parser-service/dist/src/cli.js}
     timeout-seconds: ${PARSER_TIMEOUT_SECONDS:120}
+  upload:
+    max-archive-size-bytes: 52428800
+    max-extracted-size-bytes: 262144000
+    max-single-file-size-bytes: 2097152
+    max-entry-count: ${UPLOAD_MAX_ENTRIES:10000}
+    max-source-files: ${UPLOAD_MAX_FILES:5000}
+    max-compression-ratio: ${UPLOAD_MAX_COMPRESSION_RATIO:100}
+    temp-dir: ${ANALYSIS_TEMP_DIR:}
+  analysis:
+    pool-core-size: ${ANALYSIS_POOL_CORE:2}
+    pool-max-size: ${ANALYSIS_POOL_MAX:4}
+    queue-capacity: ${ANALYSIS_QUEUE_CAPACITY:16}
