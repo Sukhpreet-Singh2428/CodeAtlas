@@ -36,3 +36,12 @@
 - Implemented `com.codeatlas.api.parser`: `ParserFileInput`, `ParserClient` port, `ParserException`, and `SubprocessParserClient` (concurrent stdout/stderr readers to prevent pipe deadlocks, timeout with forced destroy, schema validation).
 - Updated `.env.example` and `application.yml` `parser.script-path` default to `../parser-service/dist/src/cli.js`.
 - Verified end-to-end (`ParserToGraphIntegrationTest` executing real `parser-service` CLI → resolver → graph → Tarjan SCC → Kahn topo → ImpactAnalyzer in 228 ms; 25/25 backend tests passing).
+- Committed locally as `2a81349` and pushed to `origin/main`.
+
+## Chunk 5 — Database and Persistence Layer
+- Added `spring-boot-starter-data-jpa`, `org.postgresql:postgresql`, `flyway-core`, and `flyway-database-postgresql` to `backend/api/pom.xml`.
+- Authored `V1__initial_schema.sql` with all 8 tables (`projects`, `analyses`, `analysis_stage_events`, `scc_groups`, `source_files`, `dependencies`, `analysis_issues`, `workspace_settings`), `JSONB` columns, case-insensitive unique project name index, `CHECK` constraints, partial indexes, cascade deletes, and singleton settings seed row.
+- Implemented JPA entities, domain enums, 8 Spring Data repositories, and `SnapshotPersistenceService` (atomic snapshot commit + `REQUIRES_NEW` stage progress updates).
+- Confirmed `postgresql-x64-18` service is running on `127.0.0.1:5432`; `PostgresPersistenceIntegrationTest` is gated on `DB_PASSWORD` because local DB credentials are not yet configured in environment or `.env`.
+- Converted `HealthControllerTest` to `@WebMvcTest` so HTTP slice tests run independently of live DB credentials.
+- Verified with `mvn.cmd test`: 22/22 `analysis-core` passed, 3/3 active `api` tests passed, 1 live-DB test skipped awaiting `DB_PASSWORD`.
